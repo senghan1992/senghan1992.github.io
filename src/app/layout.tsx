@@ -9,8 +9,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Portfolio - Full Stack Developer",
-  description: "웹 개발자 포트폴리오 - 경력, 프로젝트, 기술 스택을 소개합니다.",
+  title: "Portfolio - Data / AI Platform Engineer",
+  description: "Data / AI Platform Engineer 포트폴리오 - 경력, 프로젝트, 기술 스택을 소개합니다.",
   openGraph: {
     images: [HOME_OG_IMAGE_URL],
   },
@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" data-mode="system" suppressHydrationWarning>
+    <html lang="ko" suppressHydrationWarning>
       <head>
         <link
           rel="apple-touch-icon"
@@ -57,10 +57,10 @@ export default function RootLayout({
         <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       </head>
       <body
-        className={cn(inter.className, "dark:bg-slate-900 dark:text-slate-400")}
+        className={cn(inter.className, "bg-background text-foreground antialiased")}
       >
         <ThemeSwitcher />
-        <div className="min-h-screen">{children}</div>
+        {children}
       </body>
     </html>
   );
