@@ -1,3 +1,8 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Mail, Github, Linkedin, ArrowRight } from "lucide-react";
+
 interface ContactProps {
   email: string;
   github: string;
@@ -6,38 +11,70 @@ interface ContactProps {
 
 export function Contact({ email, github, linkedin }: ContactProps) {
   return (
-    <section className="py-16" id="contact">
-      <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 p-12 text-center shadow-sm dark:border-slate-700 dark:from-slate-900 dark:to-slate-800">
-        <h2 className="mb-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-          Let's Work Together
-        </h2>
-        <p className="mx-auto mb-8 max-w-2xl text-base text-slate-700 dark:text-slate-300">
-          I'm always open to discussing new projects, opportunities, or partnerships.
-          Feel free to reach out through any of the channels below.
-        </p>
+    <section id="contact" className="py-20">
+      <div className="relative rounded-3xl overflow-hidden bg-primary text-primary-foreground px-6 py-16 md:px-16 md:py-24 text-center">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-64 h-64 bg-white rounded-full mix-blend-overlay filter blur-3xl transform -translate-x-1/2 -translate-y-1/2"></div>
+          <div className="absolute bottom-0 right-0 w-64 h-64 bg-white rounded-full mix-blend-overlay filter blur-3xl transform translate-x-1/2 translate-y-1/2"></div>
+        </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="mailto:senghan1992@gmail.com"
-            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
+        <div className="relative z-10 max-w-3xl mx-auto space-y-8">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold tracking-tight"
           >
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            Send Email
-          </a>
+            Let's Build Something Amazing
+          </motion.h2>
 
-          <a
-            href="https://www.linkedin.com/in/senghan1992"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-lg md:text-xl text-primary-foreground/90 leading-relaxed"
           >
-            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-            LinkedIn
-          </a>
+            Whether you have a question, a project in mind, or just want to say hi,
+            I'm always open to discussing new opportunities.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
+          >
+            <a
+              href={`mailto:${email}`}
+              className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-background text-foreground font-semibold hover:scale-105 transition-all duration-300"
+            >
+              <Mail className="w-5 h-5 group-hover:text-primary transition-colors" />
+              Send me an email
+            </a>
+            <div className="flex gap-4">
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground transition-all hover:scale-110"
+                aria-label="GitHub"
+              >
+                <Github className="w-6 h-6" />
+              </a>
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 text-primary-foreground transition-all hover:scale-110"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-6 h-6" />
+              </a>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
