@@ -1,45 +1,40 @@
-import { Container } from "@/components/container";
-import { Hero } from "@/components/hero";
-import { About } from "@/components/about";
-import { Experience } from "@/components/experience";
-import { Skills } from "@/components/skills";
-import { Projects } from "@/components/projects";
-import { Contact } from "@/components/contact";
+import { Masthead } from "@/app/_components/portfolio/masthead";
+import { TitleBlock } from "@/app/_components/portfolio/title-block";
+import { PipelineSheet } from "@/app/_components/portfolio/pipeline-sheet";
+import { CareerRegister } from "@/app/_components/portfolio/career-register";
+import { ProjectSheets } from "@/app/_components/portfolio/project-sheets";
+import {
+  ClosingSheet,
+  DocumentFooter,
+} from "@/app/_components/portfolio/closing-sheet";
 import portfolioData from "@/data/portfolio.json";
 
 export default function Index() {
+  const { profile, experience, projects } = portfolioData;
+
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900">
-      <Container>
-        <Hero
-          name={portfolioData.profile.name}
-          title={portfolioData.profile.title}
-          bio={portfolioData.profile.bio}
-          profileImage={portfolioData.profile.profileImage}
-          email={portfolioData.profile.email}
-          github={portfolioData.profile.github}
-          linkedin={portfolioData.profile.linkedin}
+    <div className="min-h-screen bg-paper">
+      <Masthead />
+      <main className="relative">
+        <div
+          aria-hidden
+          className="ground-grid pointer-events-none absolute inset-0"
         />
-
-        <div className="space-y-16">
-          <About
-            description={portfolioData.about.description}
-            highlights={portfolioData.about.highlights}
-          />
-
-          <Experience experiences={portfolioData.experience} />
-
-          <Skills skills={portfolioData.skills} />
-
-          <Projects projects={portfolioData.projects} />
-
-          <Contact
-            email={portfolioData.profile.email}
-            github={portfolioData.profile.github}
-            linkedin={portfolioData.profile.linkedin}
-          />
+        <div className="relative mx-auto max-w-[1440px] px-5 pb-24 pt-8 md:px-10 md:pt-12">
+          <div className="flex flex-col gap-8 md:gap-10">
+            <TitleBlock profile={profile} />
+            <PipelineSheet />
+            <ProjectSheets projects={projects} />
+            <CareerRegister experiences={experience} />
+            <ClosingSheet
+              email={profile.email}
+              github={profile.github}
+              linkedin={profile.linkedin}
+            />
+          </div>
+          <DocumentFooter />
         </div>
-      </Container>
-    </main>
+      </main>
+    </div>
   );
 }

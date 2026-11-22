@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowOutIcon, ArrowRightIcon, CheckIcon } from "./icons";
+import { FigureCaption, Sheet } from "./sheet";
 
 interface ProjectDetailProps {
   slug: string;
@@ -28,247 +30,144 @@ export function ProjectDetail({
   image,
   tags,
   links,
-  featured,
   fullDescription,
   duration,
   role,
   challenges,
   solutions,
   features,
-  techStack,
-  screenshots,
 }: ProjectDetailProps) {
   return (
-    <article className="py-16">
-      {/* Back Button */}
-      <Link
-        href="/#projects"
-        className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline mb-8"
-      >
-        <svg
-          className="w-5 h-5 mr-2"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+    <div className="flex flex-col gap-8 pb-24">
+      <nav className="flex items-center justify-between gap-4 border-b border-rule pb-4">
+        <Link
+          href="/#projects"
+          className="inline-flex items-center gap-2 text-doc-small font-medium text-ink-2 transition-colors hover:text-stamp"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M10 19l-7-7m0 0l7-7m-7 7h18"
-          />
-        </svg>
-        Back to Portfolio
-      </Link>
+          <span aria-hidden>←</span>
+          프로젝트 목록
+        </Link>
+        <span className="label">CASE STUDY</span>
+      </nav>
 
-      {/* Header */}
-      <div className="mb-12">
-        <div className="flex items-center gap-3 mb-4">
-          <h1 className="text-4xl md:text-5xl font-bold">{title}</h1>
-          {featured && (
-            <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
-              Featured
-            </span>
-          )}
-        </div>
-        <p className="text-xl text-gray-600 dark:text-gray-400 mb-6">
-          {description}
-        </p>
-
-        <div className="flex flex-wrap gap-2 mb-6">
-          {tags.map((tag, index) => (
-            <span
-              key={index}
-              className="px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm font-medium"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex gap-4">
-          {links.github && (
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 bg-gray-900 dark:bg-gray-700 text-white rounded-lg hover:bg-gray-800 dark:hover:bg-gray-600 transition-colors font-medium"
-            >
-              View on GitHub
-            </a>
-          )}
-          {links.demo && (
-            <a
-              href={links.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
-            >
-              Live Demo
-            </a>
-          )}
-        </div>
-      </div>
-
-      {/* Main Image */}
-      <div className="relative h-96 md:h-[500px] rounded-xl overflow-hidden mb-12 bg-gray-200 dark:bg-gray-800">
-        <Image src={image} alt={title} fill className="object-cover" />
-      </div>
-
-      {/* Project Info Grid */}
-      <div className="grid md:grid-cols-3 gap-6 mb-12 p-6 bg-gray-50 dark:bg-slate-800 rounded-xl">
-        <div>
-          <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">
-            Duration
-          </h3>
-          <p className="text-lg font-medium">{duration}</p>
-        </div>
-        <div>
-          <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">
-            Role
-          </h3>
-          <p className="text-lg font-medium">{role}</p>
-        </div>
-      </div>
-
-      {/* Overview */}
-      <section className="mb-12">
-        <h2 className="text-3xl font-bold mb-6">Overview</h2>
-        <div className="prose dark:prose-invert max-w-none">
-          <p className="text-lg text-gray-700 dark:text-gray-300 whitespace-pre-line leading-relaxed">
-            {fullDescription}
+      <Sheet className="overflow-hidden">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-rule px-6 py-5 md:px-10 md:py-7">
+          <h1 className="text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold leading-[1.15] tracking-tightest text-ink">
+            {title}
+          </h1>
+          <p className="label">
+            {[duration, role].filter(Boolean).join(" · ")}
           </p>
         </div>
-      </section>
 
-      {/* Key Features */}
-      <section className="mb-12">
-        <h2 className="text-3xl font-bold mb-6">Key Features</h2>
-        <div className="grid md:grid-cols-2 gap-4">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="flex items-start p-4 bg-gray-50 dark:bg-slate-800 rounded-lg"
-            >
-              <span className="text-blue-600 mr-3 mt-1 text-xl flex-shrink-0">
-                ✓
-              </span>
-              <span className="text-gray-700 dark:text-gray-300">
-                {feature}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
+        <div className="grid gap-px bg-rule lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+          <div className="bg-sheet p-6 md:p-10">
+            {image ? (
+              <figure className="flex flex-col gap-3">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-white">
+                  <Image
+                    src={image}
+                    alt={`${title} 시스템 구조`}
+                    fill
+                    sizes="(max-width: 1024px) 92vw, 46vw"
+                    className="object-contain"
+                    priority
+                  />
+                </div>
+                <FigureCaption index="그림 1">
+                  {title} 구조 개요
+                </FigureCaption>
+              </figure>
+            ) : null}
 
-      {/* Challenges & Solutions */}
-      <section className="mb-12">
-        <h2 className="text-3xl font-bold mb-6">Challenges & Solutions</h2>
-        <div className="grid md:grid-cols-2 gap-8">
-          <div>
-            <h3 className="text-xl font-semibold mb-4 text-red-600 dark:text-red-400">
-              Challenges
-            </h3>
-            <ul className="space-y-3">
-              {challenges.map((challenge, index) => (
-                <li key={index} className="flex items-start">
-                  <span className="text-red-600 mr-2">⚠</span>
-                  <span className="text-gray-700 dark:text-gray-300">
-                    {challenge}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <p className="mono mt-6 text-doc-micro text-ink-3">
+              {tags.join(" · ")}
+            </p>
           </div>
-          <div>
-            <h3 className="text-xl font-semibold mb-4 text-green-600 dark:text-green-400">
-              Solutions
-            </h3>
-            <ul className="space-y-3">
-              {solutions.map((solution, index) => (
-                <li key={index} className="flex items-start">
-                  <span className="text-green-600 mr-2">✓</span>
-                  <span className="text-gray-700 dark:text-gray-300">
-                    {solution}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
 
-      {/* Tech Stack */}
-      <section className="mb-12">
-        <h2 className="text-3xl font-bold mb-6">Tech Stack</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {Object.entries(techStack).map(([category, technologies]) => (
-            <div
-              key={category}
-              className="p-6 bg-gray-50 dark:bg-slate-800 rounded-lg"
-            >
-              <h3 className="text-lg font-semibold mb-3 text-blue-600 dark:text-blue-400">
-                {category}
-              </h3>
-              <ul className="space-y-2">
-                {technologies.map((tech, index) => (
+          <div className="bg-sheet p-6 md:p-10">
+            <p className="text-doc-lead leading-[1.85] text-ink">
+              {description}
+            </p>
+            {fullDescription ? (
+              <p className="mt-4 text-doc-body leading-[1.85] text-ink-2">
+                {fullDescription}
+              </p>
+            ) : null}
+
+            <div className="mt-8 grid gap-x-6 gap-y-2 border-t border-rule pt-5 sm:grid-cols-[108px_minmax(0,1fr)]">
+              <p className="label pt-1">해결할 문제</p>
+              <ul className="space-y-2.5">
+                {challenges.map((c) => (
                   <li
-                    key={index}
-                    className="text-gray-700 dark:text-gray-300 text-sm"
+                    key={c}
+                    className="text-doc-body leading-[1.75] text-ink-2"
                   >
-                    • {tech}
+                    {c}
                   </li>
                 ))}
               </ul>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* Screenshots */}
-      {screenshots.length > 0 && (
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold mb-6">Screenshots</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            {screenshots.map((screenshot, index) => (
-              <div
-                key={index}
-                className="relative h-64 md:h-80 rounded-lg overflow-hidden bg-gray-200 dark:bg-gray-800"
-              >
-                <Image
-                  src={screenshot}
-                  alt={`Screenshot ${index + 1}`}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            ))}
+            <div className="mt-5 grid gap-x-6 gap-y-2 border-t border-rule pt-5 sm:grid-cols-[108px_minmax(0,1fr)]">
+              <p className="label pt-1">접근과 해결</p>
+              <ul className="space-y-2.5">
+                {solutions.map((s) => (
+                  <li
+                    key={s}
+                    className="text-doc-body leading-[1.75] text-ink"
+                  >
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-5 grid gap-x-6 gap-y-2 border-t border-rule pt-5 sm:grid-cols-[108px_minmax(0,1fr)]">
+              <p className="label pt-1">구현 결과</p>
+              <ul className="space-y-2.5">
+                {features.map((f) => (
+                  <li key={f} className="flex gap-2.5">
+                    <span className="mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded border border-rule text-stamp">
+                      <CheckIcon className="h-3 w-3" />
+                    </span>
+                    <span className="text-doc-body leading-[1.75] text-ink-2">
+                      {f}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </section>
-      )}
+        </div>
 
-      {/* Back Button */}
-      <div className="text-center pt-8 border-t border-gray-200 dark:border-gray-700">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center px-6 py-3 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-        >
-          <svg
-            className="w-5 h-5 mr-2"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M10 19l-7-7m0 0l7-7m-7 7h18"
-            />
-          </svg>
-          Back to Portfolio
-        </Link>
-      </div>
-    </article>
+        <div className="flex flex-wrap items-center justify-between gap-6 border-t border-rule bg-sheet-2 px-6 py-6 md:px-10">
+          <p className="max-w-[54ch] text-doc-small leading-[1.8] text-ink-2">
+            사내 보안·서비스 종료로 공개 저장소는 없습니다. 설계 과정에 대해
+            궁금한 점이 있으면 편하게 연락 주세요.
+          </p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2 rounded-lg border border-ink px-4 py-2.5 text-doc-body font-semibold text-ink transition-colors hover:bg-ink hover:text-sheet"
+            >
+              연락하기
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+            {links.github ? (
+              <a
+                href={links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-doc-small font-medium text-ink-2 underline-offset-4 transition-colors hover:text-stamp hover:underline"
+              >
+                GitHub
+                <ArrowOutIcon className="h-3.5 w-3.5" />
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </Sheet>
+    </div>
   );
 }

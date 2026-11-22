@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "title": "Design System: SHP–DP–001 Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Graphite Paper",
+        "canonical": "#E4E6E3",
+        "tonalRamp": [
+          "#222222",
+          "#494A49",
+          "#727372",
+          "#A0A19F",
+          "#D2D4D1",
+          "#EAECE9",
+          "#F1F2F0",
+          "#F7F8F7"
+        ],
+        "purpose": "cool graphite drawing paper, the ground of the document"
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Night Drafting",
+        "canonical": "#111519",
+        "tonalRamp": [
+          "#030304",
+          "#050708",
+          "#080A0C",
+          "#0C0F12",
+          "#101317",
+          "#45484C",
+          "#838587",
+          "#BCBDBF"
+        ],
+        "purpose": "the inverted ground for dark mode"
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#F4F5F2",
+        "tonalRamp": [
+          "#252524",
+          "#4E4E4D",
+          "#7A7A79",
+          "#ABACA9",
+          "#E0E1DF",
+          "#F6F7F5",
+          "#F9FAF8",
+          "#FCFCFB"
+        ],
+        "purpose": "raised sheet surface, near-white paper"
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet Tint",
+        "canonical": "#ECEEEB",
+        "tonalRamp": [
+          "#232423",
+          "#4C4C4B",
+          "#767776",
+          "#A5A7A4",
+          "#D9DBD8",
+          "#F0F2EF",
+          "#F5F6F5",
+          "#FAFAF9"
+        ],
+        "purpose": "secondary panel, one step down"
+      },
+      "ink": {
+        "role": "text",
+        "displayName": "Drawing Ink",
+        "canonical": "#0F1419",
+        "tonalRamp": [
+          "#020304",
+          "#050608",
+          "#080A0C",
+          "#0A0E12",
+          "#0E1217",
+          "#44484C",
+          "#828587",
+          "#BCBDBF"
+        ],
+        "purpose": "primary text and rules"
+      },
+      "ink-2": {
+        "role": "text",
+        "displayName": "Soft Ink",
+        "canonical": "#3E474F",
+        "tonalRamp": [
+          "#090B0C",
+          "#141719",
+          "#1F2428",
+          "#2B3237",
+          "#394149",
+          "#686F76",
+          "#9B9FA3",
+          "#C9CBCE"
+        ],
+        "purpose": "secondary text"
+      },
+      "ink-3": {
+        "role": "text",
+        "displayName": "Annotation Ink",
+        "canonical": "#5C656D",
+        "tonalRamp": [
+          "#0E0F10",
+          "#1D2023",
+          "#2E3236",
+          "#40474C",
+          "#555D64",
+          "#80878D",
+          "#AAAFB3",
+          "#D1D4D6"
+        ],
+        "purpose": "labels, captions, metadata"
+      },
+      "rule": {
+        "role": "border",
+        "displayName": "Hairline",
+        "canonical": "#BEC3C0",
+        "tonalRamp": [
+          "#1C1D1D",
+          "#3D3E3D",
+          "#5F6260",
+          "#858886",
+          "#AFB3B1",
+          "#CCD0CE",
+          "#DDE0DE",
+          "#EDEEED"
+        ],
+        "purpose": "1px drawing rules"
+      },
+      "rule-2": {
+        "role": "border",
+        "displayName": "Structural Line",
+        "canonical": "#969C99",
+        "tonalRamp": [
+          "#161717",
+          "#303231",
+          "#4B4E4C",
+          "#696D6B",
+          "#8A908D",
+          "#ADB2AF",
+          "#C8CCCA",
+          "#E2E3E2"
+        ],
+        "purpose": "node marks and emphasised rules"
+      },
+      "stamp": {
+        "role": "primary",
+        "displayName": "Approval Stamp",
+        "canonical": "#A33725",
+        "tonalRamp": [
+          "#180806",
+          "#34120C",
+          "#521C12",
+          "#72261A",
+          "#963322",
+          "#B76355",
+          "#CF978E",
+          "#E5C7C2"
+        ],
+        "purpose": "the one signal colour: stamps, primary action, live state"
+      },
+      "stamp-dark": {
+        "role": "primary",
+        "displayName": "Night Stamp",
+        "canonical": "#DB6C52",
+        "tonalRamp": [
+          "#21100C",
+          "#46231A",
+          "#6E3629",
+          "#994C39",
+          "#C9634B",
+          "#E38C78",
+          "#ECB3A5",
+          "#F5D6CF"
+        ],
+        "purpose": "the signal colour in dark mode"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Archivo",
+        "purpose": "Latin display voice: names, sheet titles, role lines, the stamp word. Variable width axis at 112%."
+      },
+      "body": {
+        "displayName": "Pretendard",
+        "purpose": "All Korean copy, from the one-line claim to table values. Variable weight 45-920."
+      },
+      "label": {
+        "displayName": "Spline Sans Mono",
+        "purpose": "Data voice: labels, captions, periods, stage codes, technology lists. Tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 1px 0 0 rgb(var(--ink) / 0.04), 0 22px 48px -32px rgb(var(--ink) / 0.45)",
+        "purpose": "The only shadow in the system: a sheet lifting a millimetre off the paper ground."
+      }
+    ],
+    "motion": [
+      {
+        "name": "signal-travel",
+        "value": "1600ms linear, staggered 1600ms per stage",
+        "purpose": "The single authored moment: a stamp-coloured signal sweeping each pipeline connector in sequence."
+      },
+      {
+        "name": "stage-breathe",
+        "value": "1600ms ease-in-out, staggered 1600ms per stage",
+        "purpose": "The live stage's top edge and node mark brighten as the signal reaches them."
+      },
+      {
+        "name": "state-fade",
+        "value": "200ms ease",
+        "purpose": "Hover and focus state changes on rules, borders, and text."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The document's one primary action: contact by mail.",
+      "html": "<button class=\"ds-btn-primary\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.75\" y=\"4.75\" width=\"18.5\" height=\"14.5\" rx=\"1.5\"/><path d=\"M3.5 6.5 12 13l8.5-6.5\"/></svg>\n  이메일로 연락\n</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #A33725; color: #fff; border: 0; border-radius: 0; padding: 12px 20px; font-family: Pretendard, system-ui, sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 200ms ease; } .ds-btn-primary:hover { background: #8F2E1F; } .ds-btn-primary:focus-visible { outline: 2px solid #A33725; outline-offset: 2px; } .ds-btn-primary svg { width: 16px; height: 16px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A hairline-bordered action that sits beside the primary one.",
+      "html": "<button class=\"ds-btn-secondary\">GitHub</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: #F4F5F2; color: #0F1419; border: 1px solid #BEC3C0; border-radius: 0; padding: 12px 16px; font-family: Pretendard, system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: border-color 200ms ease, background 200ms ease; } .ds-btn-secondary:hover { border-color: #0F1419; background: #ECEEEB; } .ds-btn-secondary:focus-visible { outline: 2px solid #A33725; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tag Chip",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "A technology tag: monospace, hairline border, square.",
+      "html": "<span class=\"ds-chip\">FastAPI</span>",
+      "css": ".ds-chip { display: inline-block; border: 1px solid #BEC3C0; border-radius: 0; padding: 4px 10px; background: #F4F5F2; color: #3E474F; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.02em; }"
+    },
+    {
+      "name": "Sheet Frame",
+      "kind": "card",
+      "refersTo": "sheet-frame",
+      "description": "A document sheet: near-white surface, hairline border, one millimetre lift.",
+      "html": "<section class=\"ds-sheet\">\n  <header class=\"ds-sheet-head\">\n    <h2>만든 시스템의 흐름</h2>\n    <span class=\"ds-sheet-ref\">SHEET 02 · 그림 1 SINGLE-LINE DIAGRAM</span>\n  </header>\n  <div class=\"ds-sheet-body\"><p>본문</p></div>\n</section>",
+      "css": ".ds-sheet { background: #F4F5F2; border: 1px solid #BEC3C0; border-radius: 0; box-shadow: 0 1px 0 0 rgba(15,20,25,0.04), 0 22px 48px -32px rgba(15,20,25,0.45); } .ds-sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; border-bottom: 1px solid #BEC3C0; padding: 20px 32px; } .ds-sheet-head h2 { margin: 0; color: #0F1419; font-family: Pretendard, system-ui, sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.035em; } .ds-sheet-ref { font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C656D; } .ds-sheet-body { padding: 24px 32px; color: #3E474F; font-family: Pretendard, system-ui, sans-serif; font-size: 0.97rem; line-height: 1.85; }"
+    },
+    {
+      "name": "Spec Table",
+      "kind": "custom",
+      "refersTo": "spec-table",
+      "description": "A two-column register of labels and values, separated by hairlines.",
+      "html": "<dl class=\"ds-spec\">\n  <div class=\"ds-spec-row\"><dt>현직</dt><dd>LG전자 · Data Platform Engineer</dd></div>\n  <div class=\"ds-spec-row\"><dt>경력</dt><dd>2019.04 – 현재</dd></div>\n</dl>",
+      "css": ".ds-spec { margin: 0; border-top: 1px solid #BEC3C0; } .ds-spec-row { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 12px; border-bottom: 1px solid rgba(190,195,192,0.7); padding: 12px 0; } .ds-spec dt { font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C656D; } .ds-spec dd { margin: 0; color: #3E474F; font-family: Pretendard, system-ui, sans-serif; font-size: 0.9rem; line-height: 1.6; }"
+    },
+    {
+      "name": "Pipeline Stage",
+      "kind": "custom",
+      "refersTo": "sheet-frame",
+      "description": "One stage of the single-line diagram; the selected stage is outlined in stamp.",
+      "html": "<button class=\"ds-stage ds-stage-active\">\n  <span class=\"ds-stage-edge\"></span>\n  <span class=\"ds-stage-code\">S2 · EXTRACT</span>\n  <span class=\"ds-stage-name\">추출</span>\n  <span class=\"ds-stage-tech\">FastAPI · SQL</span>\n</button>",
+      "css": ".ds-stage { position: relative; flex: 1; min-width: 0; border: 1px solid #BEC3C0; border-radius: 0; background: #E4E6E3; padding: 16px; text-align: left; cursor: pointer; font-family: Pretendard, system-ui, sans-serif; } .ds-stage:hover { border-color: #5C656D; } .ds-stage-active { border-color: #A33725; background: #F4F5F2; } .ds-stage-edge { position: absolute; inset: 0 0 auto 0; height: 2px; background: #A33725; opacity: 0.3; } .ds-stage-active .ds-stage-edge { opacity: 1; } .ds-stage-code { display: block; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5C656D; } .ds-stage-name { display: block; margin-top: 8px; font-size: 1.05rem; font-weight: 600; color: #0F1419; } .ds-stage-tech { display: block; margin-top: 4px; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 0.72rem; color: #5C656D; } .ds-stage:focus-visible { outline: 2px solid #A33725; outline-offset: 2px; }"
+    },
+    {
+      "name": "Approval Stamp",
+      "kind": "custom",
+      "refersTo": "sheet-frame",
+      "description": "The closing mark: a rotated stamp frame in the signal colour.",
+      "html": "<div class=\"ds-stamp\">\n  <span class=\"ds-stamp-doc\">SHP–DP–001</span>\n  <span class=\"ds-stamp-word\">RELEASED</span>\n  <span class=\"ds-stamp-rev\">REV 07 · 2026</span>\n</div>",
+      "css": ".ds-stamp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 168px; height: 168px; transform: rotate(-7deg); border: 3px solid #A33725; color: #A33725; font-family: 'Spline Sans Mono', ui-monospace, monospace; } .ds-stamp-doc { font-size: 0.72rem; letter-spacing: 0.2em; } .ds-stamp-word { font-family: Archivo, Pretendard, sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; } .ds-stamp-rev { font-size: 0.62rem; letter-spacing: 0.18em; color: #5C656D; }"
+    },
+    {
+      "name": "Document Navigation",
+      "kind": "nav",
+      "refersTo": "sheet-frame",
+      "description": "The sticky document-control bar: document number, revision, section links.",
+      "html": "<header class=\"ds-bar\">\n  <div class=\"ds-bar-id\"><span class=\"ds-bar-mark\"></span><span>SHP–DP–001</span><span>REV 07</span></div>\n  <nav class=\"ds-bar-nav\"><a href=\"#career\">경력</a><a href=\"#projects\">프로젝트</a></nav>\n</header>",
+      "css": ".ds-bar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 56px; padding: 0 40px; background: #E4E6E3; border-bottom: 1px solid #BEC3C0; } .ds-bar-id { display: flex; align-items: center; gap: 12px; font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.16em; color: #5C656D; } .ds-bar-mark { width: 10px; height: 10px; background: #A33725; border: 1px solid #A33725; } .ds-bar-nav { display: flex; gap: 32px; } .ds-bar-nav a { color: #3E474F; font-family: Pretendard, system-ui, sans-serif; font-size: 0.82rem; text-decoration: none; } .ds-bar-nav a:hover { color: #A33725; } .ds-bar-nav a:focus-visible { outline: 2px solid #A33725; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Controlled Document",
+    "overview": "This site is a technical document issued by an engineer, not a landing page. Everything on it behaves like a drawing sheet set: a document-control bar at the top with a document number and revision, a title block that carries the identity and the meta data, spec tables with hairline rules instead of prose blobs, one single-line diagram that shows the system running, a drawing register for the career record, one sheet per project, and a closing sheet with an approval stamp.\n\nThe world is the drafting office, not the \"developer portfolio\" genre: cool graphite paper, hairline rules, one stamp colour, tabular figures, monospaced annotations, and square corners. Restrained by default and committed in one place only — the stamp colour marks the primary action, the live stage in the diagram, the active row marker, and the closing stamp. Nothing else is coloured.",
+    "keyCharacteristics": [
+      "Square, ruled, and gridded: every panel is separated by a 1px hairline, never by a shadow or a gap of white.",
+      "One signal colour (approval-stamp oxide red) that always means \"this is the live or approved thing\".",
+      "Numbers are tabular and monospaced; labels are uppercase monospace with wide tracking; Korean copy breaks between words, never inside one.",
+      "Depth comes from paper, not from glass: panels are near-white sheets on a graphite ground, separated by hairline rules.",
+      "One authored motion only — a signal travelling the pipeline diagram."
+    ],
+    "rules": [
+      {
+        "name": "The One Colour Rule",
+        "body": "`stamp` is the only saturated colour in the system and it is reserved for four jobs: the primary action, the live or selected stage of the diagram, the expanded/active state marker, and the closing approval stamp. If a new element wants a colour, it wants `ink`, `ink-2`, or `ink-3` instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word-Break Rule",
+        "body": "Korean text must never break inside a word: `word-break: keep-all` on the body is mandatory.",
+        "section": "typography"
+      },
+      {
+        "name": "The Depth Rule",
+        "body": "Depth is structural, not decorative. There is one shadow in the system, on the sheet surface itself. Never blur a panel, never glow a border, never float a card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do show the mechanism: the diagram, the composition table, the issue/solution pairs.",
+      "Do keep every rule 1px and every corner square.",
+      "Do use tabular, monospaced figures for periods, dates, stage codes, and technology lists.",
+      "Do let the stamp colour mean exactly one thing at a time: live, active, approved.",
+      "Do write plain Korean with the real technical vocabulary, and keep the copy honest about what cannot be shown publicly."
+    ],
+    "donts": [
+      "Don't use gradient text, glass/blur panels, glow shadows, or glassmorphism chrome.",
+      "Don't build a grid of equal cards with an icon, a heading, and a paragraph as the page structure.",
+      "Don't put an eyebrow label above a heading, or a badge row under a hero.",
+      "Don't colour things that are not live, active, or approved.",
+      "Don't round corners, fade images, mask them with shapes, or use emoji as icons.",
+      "Don't invent metrics, testimonials, public repositories, or credentials that the person does not have."
+    ]
+  }
+}

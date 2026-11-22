@@ -5,9 +5,8 @@
     "bio": "복잡한 데이터 흐름을 자동화된 서비스로 연결하는 Data / AI 플랫폼 엔지니어입니다. 데이터 파이프라인, AI Agent 오케스트레이션, 플랫폼 엔지니어링을 통해 팀이 더 빠르게 가치를 실험하고 전달하도록 돕습니다.",
     "email": "senghan1992@gmail.com",
     "github": "https://github.com/korea-seunghwan",
-    "linkedin": "https://korea-seunghwan.github.io",
-    "profileImage": "/images/profile-seunghwan.jpg",
-    "resumeUrl": "/files/resume.pdf"
+    "linkedin": "https://www.linkedin.com/in/senghan1992",
+    "profileImage": "/images/profile-seunghwan.jpg"
   },
   "about": {
     "description": "데이터와 AI를 활용해 실제 비즈니스 문제를 해결하는 플랫폼을 만듭니다. 백엔드와 데이터 엔지니어링을 기반으로 서비스 자동화, AI Agent 워크플로우, 확장 가능한 데이터 파이프라인을 설계·구현해왔습니다. 복잡한 요구를 단순하게 구조화하고, 빠르게 실험할 수 있는 기반을 구축하는 일을 좋아합니다.",
@@ -84,7 +83,13 @@
       "title": "LG전자 데이터/AI 플랫폼",
       "description": "보안 제약 환경에서 반복적인 데이터 요청을 자동화하고, 대화형 AI Agent로 데이터 분석 워크플로우를 셀프서비스화한 플랫폼.",
       "image": "/images/lg-self-service-platform.png",
-      "tags": ["FastAPI", "Next.js", "n8n", "AI Agent", "Docker"],
+      "tags": [
+        "FastAPI",
+        "Next.js",
+        "n8n",
+        "AI Agent",
+        "Docker"
+      ],
       "links": {
         "github": "https://github.com/korea-seunghwan"
       },
@@ -109,22 +114,34 @@
         "로그/모니터링 대시보드"
       ],
       "techStack": {
-        "Frontend": ["Next.js 14", "TypeScript", "Tailwind CSS"],
-        "Backend": ["FastAPI", "PostgreSQL", "Redis"],
-        "DevOps": ["Docker", "GitHub Actions"]
+        "Frontend": [
+          "Next.js 14",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "Backend": [
+          "FastAPI",
+          "PostgreSQL",
+          "Redis"
+        ],
+        "DevOps": [
+          "Docker",
+          "GitHub Actions"
+        ]
       },
-      "screenshots": [
-        "https://placehold.co/1200x800/0E5CAD/FFFFFF/png?text=Pipeline",
-        "https://placehold.co/1200x800/0E5CAD/FFFFFF/png?text=AI+Agent",
-        "https://placehold.co/1200x800/0E5CAD/FFFFFF/png?text=Workflow"
-      ]
+      "screenshots": []
     },
     {
       "slug": "deliverer-ops-platform",
       "title": "딜리버러 운영 플랫폼",
       "description": "배달/운영 SaaS를 위한 Admin·모바일 앱. 주문/배차/정산을 자동화하고 실시간 운영 현황을 제공.",
       "image": "/images/deliverer-e2e.png",
-      "tags": ["Flutter", "Node.js", "PostgreSQL", "React Admin"],
+      "tags": [
+        "Flutter",
+        "Node.js",
+        "PostgreSQL",
+        "React Admin"
+      ],
       "links": {
         "github": "https://github.com/korea-seunghwan"
       },
@@ -148,21 +165,34 @@
         "운영 대시보드 및 데이터 리포트"
       ],
       "techStack": {
-        "Frontend": ["Flutter", "React", "TypeScript"],
-        "Backend": ["Node.js", "Express", "PostgreSQL", "Socket.io"],
-        "DevOps": ["Docker", "GitHub Actions"]
+        "Frontend": [
+          "Flutter",
+          "React",
+          "TypeScript"
+        ],
+        "Backend": [
+          "Node.js",
+          "Express",
+          "PostgreSQL",
+          "Socket.io"
+        ],
+        "DevOps": [
+          "Docker",
+          "GitHub Actions"
+        ]
       },
-      "screenshots": [
-        "https://placehold.co/1200x800/1F2937/FFFFFF/png?text=Admin",
-        "https://placehold.co/1200x800/1F2937/FFFFFF/png?text=Mobile"
-      ]
+      "screenshots": []
     },
     {
       "slug": "fitpet-admin-api",
       "title": "핏펫 Admin & Backend API",
       "description": "핏펫 초기 Admin 페이지와 Backend API 서버를 구축하고 Node.js 기반 마이크로서비스로 전환.",
       "image": "/images/fitpet-before-after.png",
-      "tags": ["Laravel", "Node.js", "Microservices"],
+      "tags": [
+        "Laravel",
+        "Node.js",
+        "Microservices"
+      ],
       "links": {
         "github": "https://github.com/korea-seunghwan"
       },
@@ -186,13 +216,21 @@
         "모바일 앱 내부 API 연동"
       ],
       "techStack": {
-        "Frontend": ["React", "TypeScript"],
-        "Backend": ["Laravel", "Node.js", "PostgreSQL"],
-        "DevOps": ["Docker", "GitHub Actions"]
+        "Frontend": [
+          "React",
+          "TypeScript"
+        ],
+        "Backend": [
+          "Laravel",
+          "Node.js",
+          "PostgreSQL"
+        ],
+        "DevOps": [
+          "Docker",
+          "GitHub Actions"
+        ]
       },
-      "screenshots": [
-        "https://placehold.co/1200x800/2563EB/FFFFFF/png?text=Admin"
-      ]
+      "screenshots": []
     }
   ],
   "education": [
@@ -205,13 +243,6 @@
       "school": "Korea University",
       "degree": "Master Degree, Computer Science",
       "period": "2020.03 - 2023.02"
-    }
-  ],
-  "certifications": [
-    {
-      "name": "자격증 이름",
-      "issuer": "발급 기관",
-      "date": "2021.06"
     }
   ]
 }

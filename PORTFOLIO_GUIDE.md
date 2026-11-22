@@ -2,6 +2,9 @@
 
 이 프로젝트는 개인 포트폴리오 웹사이트로 변환되었습니다.
 
+- 시각 시스템(토큰·타이포·컴포넌트 규칙)은 [`DESIGN.md`](./DESIGN.md), 제품 사실(대상·목적·근거 자료)은 [`PRODUCT.md`](./PRODUCT.md) 에 정리되어 있습니다.
+- 폰트는 `public/fonts/` 에서 직접 서빙합니다(외부 폰트 CDN 미사용).
+
 ## 포트폴리오 정보 수정 방법
 
 모든 포트폴리오 정보는 `src/data/portfolio.json` 파일에서 관리됩니다.
@@ -162,25 +165,26 @@ GitHub에 push하면 자동으로 배포됩니다.
 ## 페이지 구성
 
 ### 메인 페이지 (/)
-- **Hero Section**: 프로필 사진과 기본 정보
-- **About**: 상세한 자기소개
-- **Experience**: 경력 타임라인
-- **Skills**: 기술 스택
-- **Projects**: 프로젝트 포트폴리오 (카드 클릭 시 상세 페이지로 이동)
-- **Contact**: 연락처 정보
+메인 페이지는 "통제된 기술 문서" 하나의 비주얼 월드로 설계되어 있습니다(`DESIGN.md` 규칙 준수).
+
+- **문서 컨트롤 바**: 문서번호·리비전·섹션 이동 (상단 고정)
+- **제목 블록 (SHEET 01)**: 이름, 직무, 한 줄 주장, 약력, 만든 시스템 3건, 연락 CTA, 규격표, 프로필 사진
+- **단선 다이어그램 (SHEET 02)**: 셀프서비스 데이터 플랫폼의 요청 → 추출 → 가공 → AI 추론 → 전달 흐름. 신호가 흐르며 각 단계의 구성이 아래 읽기 영역에 표시되고, 단계를 클릭하면 그 자리에서 멈춥니다.
+- **경력 등록부 (SHEET 03)**: 회사별 행. 클릭하면 담당 범위가 펼쳐집니다.
+- **프로젝트 도면 (SHEET 04)**: 프로젝트마다 1장 — 구성도, ISSUE / SOLUTION, FEATURES, TECHNICAL COMPOSITION, LINK
+- **범위와 구성 (SHEET 05)**: 작업 범위와 기술 구성, 각 기술을 썼던 조직
+- **클로징 시트**: 이메일·GitHub·LinkedIn, 승인 스탬프
 
 ### 프로젝트 상세 페이지 (/projects/[slug])
-- **프로젝트 개요**: 제목, 설명, 태그, 링크
-- **프로젝트 정보**: 기간, 역할, 팀 규모
-- **Overview**: 상세 설명
-- **Key Features**: 주요 기능 목록
-- **Challenges & Solutions**: 문제와 해결 방법
-- **Tech Stack**: 카테고리별 기술 스택
-- **Screenshots**: 프로젝트 스크린샷 갤러리
+- **도면 헤더**: 제목, 기간, 역할
+- **그림**: 실제 구성도 이미지와 캡션
+- **ISSUE / SOLUTION / FEATURES**: 마주친 문제와 해결 방식, 주요 기능
+- **TECHNICAL COMPOSITION**: 카테고리별 기술 구성
+- **LINK**: 사내 시스템이라 공개 저장소가 없음을 명시
 
 ## 추가 커스터마이징
 
 - 컴포넌트: `src/app/_components/portfolio/`
-- 스타일: Tailwind CSS 사용
+- 스타일: Tailwind CSS + `src/app/globals.css` 의 문서 팔레트 토큰
 - 레이아웃: `src/app/layout.tsx`
 - 메인 페이지: `src/app/page.tsx`

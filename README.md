@@ -1,4 +1,11 @@
-# A statically generated blog example using Next.js, Markdown, and TypeScript
+# 변승환 — Data / AI Platform Engineer portfolio
+
+This repository serves two things:
+
+- **The portfolio** (`/` and `/projects/[slug]`): a static-exported Next.js site built as a controlled technical document. Content lives in `src/data/portfolio.json`; see [`PORTFOLIO_GUIDE.md`](./PORTFOLIO_GUIDE.md) for how to edit it, [`DESIGN.md`](./DESIGN.md) for the visual system, and [`PRODUCT.md`](./PRODUCT.md) for the product truth.
+- **The markdown blog** (`/posts/[slug]`): the original `blog-starter` example, still reading posts from `/_posts`.
+
+## A statically generated blog example using Next.js, Markdown, and TypeScript
 
 This is the existing [blog-starter](https://github.com/vercel/next.js/tree/canary/examples/blog-starter) plus TypeScript.
 

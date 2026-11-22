@@ -1,3 +1,269 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Self-hosted type ─────────────────────────────────────────────── */
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-400_900-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-400_900-latin-ext.woff2") format("woff2");
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("/fonts/spline-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("/fonts/spline-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Spline Sans Mono";
+  src: url("/fonts/spline-600-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Document palette ─────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light;
+
+  --paper: 228 230 227;
+  --sheet: 244 245 242;
+  --sheet-2: 236 238 235;
+  --ink: 15 20 25;
+  --ink-2: 62 71 79;
+  --ink-3: 92 101 109;
+  --rule: 190 195 192;
+  --rule-2: 150 156 153;
+  --stamp: 163 55 37;
+  --stamp-soft: 240 227 221;
+  --grid: 16 21 25;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --paper: 17 21 25;
+  --sheet: 24 29 34;
+  --sheet-2: 30 36 42;
+  --ink: 232 236 234;
+  --ink-2: 176 184 188;
+  --ink-3: 130 139 145;
+  --rule: 45 53 59;
+  --rule-2: 71 81 88;
+  --stamp: 219 108 82;
+  --stamp-soft: 45 30 25;
+  --grid: 232 236 234;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+    font-feature-settings: "tnum" 0;
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background-color: rgb(var(--stamp));
+    color: rgb(var(--sheet));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--stamp));
+    outline-offset: 2px;
+  }
+
+  /* Browser surfaces that belong to no design system by default. */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--paper));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--rule-2));
+    border: 3px solid rgb(var(--paper));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--ink-3));
+  }
+  html {
+    scrollbar-color: rgb(var(--rule-2)) rgb(var(--paper));
+  }
+}
+
+@layer components {
+  /* Drawing paper: the ground the whole document sits on. */
+  .ground-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        rgb(var(--grid) / 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(var(--grid) / 0.035) 1px,
+        transparent 1px
+      );
+    background-size: 28px 28px;
+  }
+
+  .dark .ground-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        rgb(var(--grid) / 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(var(--grid) / 0.05) 1px,
+        transparent 1px
+      );
+  }
+
+  .label {
+    font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(var(--ink-3));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .figure-label {
+    font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--ink-3));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono {
+    font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet-surface {
+    background-color: rgb(var(--sheet));
+    border: 1px solid rgb(var(--rule));
+    border-radius: 16px;
+    box-shadow:
+      0 1px 0 0 rgb(var(--ink) / 0.04),
+      0 22px 48px -32px rgb(var(--ink) / 0.45);
+  }
+
+  .display {
+    font-family: "Archivo", "Pretendard", sans-serif;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── The one authored motion: a signal travelling the pipeline ──── */
+
+@keyframes node-live {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes signal-sweep {
+  0% {
+    left: -16px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 16px);
+    opacity: 0;
+  }
+}
+
+@keyframes signal-drop {
+  0% {
+    top: -16px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 16px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

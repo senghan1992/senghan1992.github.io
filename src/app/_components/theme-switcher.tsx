@@ -57,11 +57,12 @@ let updateDOM: () => void;
  * Switch button to quickly toggle user preference.
  */
 const Switch = () => {
+  const [mounted, setMounted] = useState(false);
   const [mode, setMode] = useState<ColorSchemePreference>(
     () =>
-      ((typeof localStorage !== "undefined" &&
-        localStorage.getItem(STORAGE_KEY)) ??
-        "system") as ColorSchemePreference,
+      ((typeof localStorage !== "undefined"
+        ? localStorage.getItem(STORAGE_KEY)
+        : null) ?? "system") as ColorSchemePreference,
   );
 
   useEffect(() => {
@@ -71,6 +72,7 @@ const Switch = () => {
     addEventListener("storage", (e: StorageEvent): void => {
       e.key === STORAGE_KEY && setMode(e.newValue as ColorSchemePreference);
     });
+    setMounted(true);
   }, []);
 
   useEffect(() => {
@@ -88,7 +90,10 @@ const Switch = () => {
       suppressHydrationWarning
       className={styles.switch}
       onClick={handleModeSwitch}
-    />
+      aria-label="화면 테마 전환 (자동 / 라이트 / 다크)"
+    >
+      {mounted ? mode.toUpperCase() : ""}
+    </button>
   );
 };
 
