@@ -21,7 +21,7 @@ code{background:var(--card);border:1px solid var(--line);border-radius:4px;paddi
 <body>
 <main>
 <h1>Clavis Pass 개인정보처리방침</h1>
-<p class="meta">시행일: 2026년 12월 15일 · 최종 수정일: 2026년 12월 15일<br>문의: <a href="mailto:senghan1992@gmail.com">senghan1992@gmail.com</a></p>
+<p class="meta">시행일: 2026년 12월 15일 · 최종 수정일: 2026년 12월 19일<br>문의: <a href="mailto:senghan1992@gmail.com">senghan1992@gmail.com</a></p>
 
 <h2>1. 핵심 원칙: Zero-Knowledge, 서버 없음</h2>
 <p>Clavis Pass는 <strong>Zero-Knowledge 방식</strong>으로 동작합니다. 모든 비밀번호·메모·카드 정보는 <strong>사용자의 기기 안에서 AES-256으로 암호화</strong>되며, 평문 데이터는 기기를 떠나지 않습니다. <strong>개발자가 운영하는 서버가 존재하지 않으며</strong>, 개발자는 사용자의 마스터 비밀번호·Secret Key·평문 비밀번호를 수집·전송·저장하지 않고 접근할 수도 없습니다.</p>
@@ -29,12 +29,14 @@ code{background:var(--card);border:1px solid var(--line);border-radius:4px;paddi
 <h2>2. Google 사용자 데이터의 접근·사용·저장·공유</h2>
 <p>Clavis Pass는 Google OAuth 2.0을 통해 아래 권한만을 요청하며, 각 데이터는 명시된 용도로만 사용됩니다.</p>
 <ul>
-<li><strong>Drive 앱 전용 폴더 접근</strong> (<code>drive.appdata</code>)<br>용도: 암호화된 볼트 파일(<code>clavis-vault.json</code>)을 사용자 본인의 Google Drive 숨김 폴더(appDataFolder)에 저장하고 여러 기기에서 동기화하기 위함입니다. 이 폴더는 Clavis Pass만 접근할 수 있으며, 사용자의 다른 Drive 파일에는 접근하지 않습니다. 저장되는 데이터는 항상 암호화된 형태입니다.</li>
+<li><strong>Drive 앱 전용 폴더 접근</strong> (<code>drive.appdata</code>)<br>용도: 암호화된 볼트 파일(<code>clavis-vault.json</code>)과 복구 레코드(<code>clavis-recovery.json</code>)를 사용자 본인의 Google Drive 숨김 폴더(appDataFolder)에 저장하고 여러 기기에서 동기화하기 위함입니다. 이 폴더는 Clavis Pass만 접근할 수 있으며, 사용자의 다른 Drive 파일에는 접근하지 않습니다. 저장되는 데이터는 항상 암호화된 형태이며, 복구 레코드는 Secret Key로 한 번 더 래핑되어 있어 Drive 접근만으로는 복호화할 수 없습니다.</li>
 <li><strong>로그인 계정 이메일 확인</strong> (<code>userinfo.email</code>)<br>용도: Drive에 연결된 Google 계정이 어떤 계정인지 앱 화면에 표시하기 위함입니다. 이메일 주소는 개발자 서버로 전송되지 않으며 기기 내에만 보관됩니다.</li>
 </ul>
 <p>Google에서 받은 데이터는 <strong>광고·마케팅·분석·타인 제공 등 위 목적 외의 용도로 사용되지 않으며</strong>, 제3자와 공유되지 않습니다. Google API Services User Data Policy의 <strong>Limited Use(제한적 사용)</strong> 요구사항을 준수합니다.</p>
 <h2>3. 로컬 데이터 보관</h2>
-<p>암호화된 볼트와 앱 설정은 사용자 기기 내부 저장소(OS Keychain/Keystore 포함)에 보관됩니다. 앱 삭제 시 대부분의 로컬 데이터가 함께 삭제되지만, OS 키체인에 보관된 일부 항목은 기기에 남을 수 있습니다. Drive에 저장된 암호화 볼트는 Google Drive 설정 &gt; 앱 관리에서 Clavis Pass의 연결 해제 및 숨김 앱 데이터 삭제로 제거할 수 있습니다.</p>
+<p>암호화된 볼트와 앱 설정은 사용자 기기 내부 저장소(OS Keychain/Keystore 포함)에 보관됩니다. 2차 비밀번호(PIN)를 설정한 경우, PIN 평문은 저장하지 않으며 <strong>PIN 검증값(PBKDF2-HMAC-SHA256 100,000회 파생 해시)과 PIN으로 암호화(AES-256-GCM)된 볼트 키 사본</strong>만 OS Keychain/Keystore에 보관됩니다. 생체 인증 잠금 해제를 켜면 볼트 키 사본이 같은 방식으로 보관되며, 기능을 끄면 즉시 삭제됩니다.</p>
+<p>앱은 <strong>광고·분석·추적 SDK를 포함하지 않으며</strong>, 사용 통계·충돌 리포트를 개발자에게 전송하지 않습니다. 비밀번호 만료 알림은 기기 내 로컬 알림으로만 동작합니다.</p>
+<p>앱 삭제 시 대부분의 로컬 데이터가 함께 삭제되지만, OS 키체인에 보관된 일부 항목은 기기에 남을 수 있습니다. Drive에 저장된 암호화 볼트는 Google Drive 설정 &gt; 앱 관리에서 Clavis Pass의 연결 해제 및 숨김 앱 데이터 삭제로 제거할 수 있습니다.</p>
 
 <h2>4. 데이터 삭제 요청</h2>
 <p>개발자 서버에 저장된 사용자 데이터가 없으므로 별도의 삭제 요청 절차가 필요 없습니다. 앱 삭제 + Drive 앱 관리에서 숨김 앱 데이터 삭제로 모든 데이터를 제거할 수 있습니다. 문의는 <a href="mailto:senghan1992@gmail.com">senghan1992@gmail.com</a>으로 연락해 주세요.</p>
