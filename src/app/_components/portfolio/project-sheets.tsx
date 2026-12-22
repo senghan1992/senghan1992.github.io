@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowOutIcon, ArrowRightIcon, CheckIcon, CloseIcon } from "./icons";
 import { FigureCaption, Sheet } from "./sheet";
@@ -13,13 +14,15 @@ interface Project {
   tags: string[];
   links: { github?: string; demo?: string };
   featured?: boolean;
+  url?: string;
+  repoNote?: string;
   fullDescription?: string;
   duration?: string;
   role?: string;
   features?: string[];
   challenges?: string[];
   solutions?: string[];
-  techStack?: Record<string, string[]>;
+  techStack?: Record<string, string[] | undefined>;
 }
 
 export function ProjectSheets({ projects }: { projects: Project[] }) {
@@ -239,13 +242,24 @@ export function ProjectSheets({ projects }: { projects: Project[] }) {
               ) : null}
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
-                <p className="text-doc-small text-ink-3">
-                  사내 보안·서비스 종료로 공개 저장소는 없습니다.
-                </p>
+                {selected.repoNote ? (
+                  <p className="text-doc-small text-ink-3">
+                    {selected.repoNote}
+                  </p>
+                ) : null}
                 <div className="flex flex-wrap items-center gap-4">
                   <p className="mono text-doc-micro text-ink-3">
                     {selected.tags.join(" · ")}
                   </p>
+                  {selected.url ? (
+                    <Link
+                      href={selected.url}
+                      className="inline-flex items-center gap-1.5 text-doc-small font-semibold text-ink underline-offset-4 transition-colors hover:text-stamp hover:underline"
+                    >
+                      페이지로 이동
+                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                    </Link>
+                  ) : null}
                   {selected.links.github ? (
                     <a
                       href={selected.links.github}

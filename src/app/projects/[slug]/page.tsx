@@ -10,11 +10,13 @@ interface ProjectPageProps {
   }>;
 }
 
-// Generate static params for all projects
+// Generate static params for all projects (entries with their own `url` live elsewhere)
 export async function generateStaticParams() {
-  return portfolioData.projects.map((project) => ({
-    slug: project.slug,
-  }));
+  return portfolioData.projects
+    .filter((project) => !("url" in project))
+    .map((project) => ({
+      slug: project.slug,
+    }));
 }
 
 // Generate metadata for each project
@@ -24,7 +26,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = portfolioData.projects.find((p) => p.slug === slug);
 
-  if (!project) {
+  if (!project || "url" in project) {
     return {
       title: "Project Not Found",
     };
@@ -40,7 +42,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = portfolioData.projects.find((p) => p.slug === slug);
 
-  if (!project) {
+  if (!project || "url" in project) {
     notFound();
   }
 
@@ -63,6 +65,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           features={project.features}
           techStack={project.techStack}
           screenshots={project.screenshots}
+          repoNote={"repoNote" in project ? project.repoNote : undefined}
         />
       </Container>
     </main>

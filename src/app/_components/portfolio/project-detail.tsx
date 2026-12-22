@@ -20,8 +20,9 @@ interface ProjectDetailProps {
   challenges: string[];
   solutions: string[];
   features: string[];
-  techStack: Record<string, string[]>;
-  screenshots: string[];
+  techStack?: Record<string, string[] | undefined>;
+  screenshots?: string[];
+  repoNote?: string;
 }
 
 export function ProjectDetail({
@@ -36,6 +37,8 @@ export function ProjectDetail({
   challenges,
   solutions,
   features,
+  screenshots,
+  repoNote,
 }: ProjectDetailProps) {
   return (
     <div className="flex flex-col gap-8 pb-24">
@@ -141,11 +144,34 @@ export function ProjectDetail({
           </div>
         </div>
 
+        {screenshots?.length ? (
+          <div className="border-t border-rule bg-sheet px-6 py-8 md:px-10">
+            <p className="label">화면</p>
+            <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
+              {screenshots.map((src, i) => (
+                <div
+                  key={src}
+                  className="relative aspect-[3/4] overflow-hidden rounded-xl border border-rule bg-white"
+                >
+                  <Image
+                    src={src}
+                    alt={`${title} 화면 ${i + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 45vw, 30vw"
+                    className="object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
         <div className="flex flex-wrap items-center justify-between gap-6 border-t border-rule bg-sheet-2 px-6 py-6 md:px-10">
-          <p className="max-w-[54ch] text-doc-small leading-[1.8] text-ink-2">
-            사내 보안·서비스 종료로 공개 저장소는 없습니다. 설계 과정에 대해
-            궁금한 점이 있으면 편하게 연락 주세요.
-          </p>
+          {repoNote ? (
+            <p className="max-w-[54ch] text-doc-small leading-[1.8] text-ink-2">
+              {repoNote}
+            </p>
+          ) : null}
           <div className="flex flex-wrap items-center gap-5">
             <Link
               href="/#contact"
