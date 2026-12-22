@@ -1,48 +1,55 @@
 ---
-name: SHP–DP–001 Portfolio
-description: A controlled technical document — title block, spec tables, and a single-line diagram — for a Data / AI platform engineer.
+name: Editorial Spread Portfolio
+description: A Brodovitch-inspired two-page editorial monograph spread — central vertical gutter, warm cotton paper, hairline rules, and one crimson signal — for 변승환's Data / AI Platform & Product portfolio.
 colors:
-  paper: "#E4E6E3"
-  paper-dark: "#111519"
-  sheet: "#F4F5F2"
-  sheet-2: "#ECEEEB"
-  ink: "#0F1419"
-  ink-2: "#3E474F"
-  ink-3: "#5C656D"
-  rule: "#BEC3C0"
-  rule-2: "#969C99"
-  stamp: "#A33725"
-  stamp-dark: "#DB6C52"
+  paper: "#F7F5F1"
+  paper-dark: "#0F0E0D"
+  sheet: "#FBFAF7"
+  sheet-dark: "#141312"
+  sheet-2: "#EFECE6"
+  sheet-2-dark: "#191816"
+  ink: "#0B0B0B"
+  ink-dark: "#F5F2EC"
+  ink-2: "#2F2F2F"
+  ink-2-dark: "#C4BFB6"
+  ink-3: "#666460"
+  ink-3-dark: "#948F87"
+  rule: "#D9D6D1"
+  rule-dark: "#2C2A27"
+  rule-2: "#B8B4AD"
+  rule-2-dark: "#44413C"
+  stamp: "#B11E2A"
+  stamp-dark: "#EC6870"
 typography:
   doc-display:
-    fontFamily: "Archivo, Pretendard, sans-serif"
-    fontSize: "4rem"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.035em"
+    fontFamily: "Bodoni Moda, Pretendard, Georgia, serif"
+    fontSize: "3.75rem"
+    fontWeight: 500
+    lineHeight: 1.04
+    letterSpacing: "-0.03em"
   doc-head:
     fontFamily: "Pretendard, system-ui, sans-serif"
     fontSize: "1.75rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.03em"
   doc-title:
     fontFamily: "Pretendard, system-ui, sans-serif"
     fontSize: "1.375rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   doc-lead:
     fontFamily: "Pretendard, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 500
-    lineHeight: 1.75
+    lineHeight: 1.7
     letterSpacing: "-0.01em"
   doc-body:
     fontFamily: "Pretendard, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.85
+    lineHeight: 1.8
     letterSpacing: "0em"
   doc-small:
     fontFamily: "Pretendard, system-ui, sans-serif"
@@ -63,138 +70,90 @@ typography:
     lineHeight: 1.4
     letterSpacing: "0.16em"
 rounded:
-  sm: "4px"
-  md: "8px"
-  lg: "12px"
-  xl: "16px"
-  full: "9999px"
+  none: "0px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "16px"
   lg: "32px"
-  xl: "64px"
+  xl: "56px"
 components:
   button-primary:
-    backgroundColor: "{colors.stamp}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.md}"
-    padding: "12px 20px"
-  button-primary-hover:
-    backgroundColor: "{colors.stamp-dark}"
-    textColor: "#FFFFFF"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.none}"
+    padding: "8px 20px"
   button-secondary:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "12px 16px"
-  chip-tag:
-    backgroundColor: "{colors.sheet}"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink-2}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.none}"
     padding: "4px 10px"
-  sheet-frame:
+  spread-frame:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
-  spec-table:
-    backgroundColor: "{colors.sheet-2}"
-    textColor: "{colors.ink-2}"
+    rounded: "{rounded.none}"
 ---
 
-# Design System: SHP–DP–001 Portfolio
+# Design System: Editorial Spread Portfolio
 
 ## Overview
 
-**Creative North Star: "The Controlled Document."**
+**Creative North Star: "The Editorial Spread."**
 
-This site is a technical document issued by an engineer, not a landing page. Everything on it behaves like a drawing sheet set: a document-control bar at the top with a document number and revision, a title block that carries the identity and the meta data, spec tables with hairline rules instead of prose blobs, one single-line diagram that shows the system running, a drawing register for the career record, one sheet per project, and a closing sheet with an approval stamp. The visitor is reading a released document, and the person who released it is the subject of the document.
-
-The world is the drafting office, not the "developer portfolio" genre: cool graphite paper, hairline rules, one stamp colour, tabular figures, monospaced annotations, and square corners. Restrained by default and committed in one place only — the stamp colour marks the primary action, the live stage in the diagram, the active row marker, and the closing stamp. Nothing else is coloured.
+Modeled on Alexey Brodovitch's two-page *Harper's Bazaar* monograph spreads, the portfolio replaces bloated vertical card stacks and dense resume templates with a calm, high-contrast two-page layout divided by a razor-thin 1px vertical central gutter. The left page holds identity and a compact, separated index of Personal Apps (03) and Enterprise Systems (03); the right page answers across the gutter with the framed visual plate of the active work and direct navigation to its dedicated page.
 
 **Key Characteristics:**
 
-- Square, ruled, and gridded: every panel is separated by a 1px hairline, never by a shadow or a gap of white.
-- One signal colour (approval-stamp oxide red) that always means "this is the live or approved thing".
-- Numbers are tabular and monospaced; labels are uppercase monospace with wide tracking; Korean copy breaks between words, never inside one.
-- Depth comes from paper, not from glass: panels are near-white sheets on a graphite ground, separated by hairline rules.
-- One authored motion only — a signal travelling the pipeline diagram.
+- Two-page spread topology (`lg:grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)]`) with top and bottom horizontal hairlines aligned continuously across the central spine.
+- Sharp 0px editorial geometry — no rounded card shells, no drop shadows, no background grids, no floating widgets.
+- One editorial crimson accent (`stamp`) reserved strictly for the active work's hairline rule, active titles, and hover/focus underline cues.
+- Zero modal detours: every index row navigates directly to its dedicated route (`/clavis-pass`, `/haru-check`, `/trading-diary`, `/projects/[slug]`).
 
 ## Colors
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `paper` | `#E4E6E3` | `#111519` | the ground the sheets sit on (Graphite Paper / Night Drafting) |
-| `sheet` | `#F4F5F2` | `#181D22` | primary panel surface |
-| `sheet-2` | `#ECEEEB` | `#1E242A` | secondary panel, one step down |
-| `ink` | `#0F1419` | `#E8ECEA` | headings, body copy, primary rules |
-| `ink-2` | `#3E474F` | `#B0B8BC` | secondary copy, table values |
-| `ink-3` | `#5C656D` | `#828B91` | labels, captions, metadata (never for body copy) |
-| `rule` | `#BEC3C0` | `#2D353B` | 1px hairline rules |
-| `rule-2` | `#969C99` | `#475158` | node marks, emphasised rules |
-| `stamp` | `#A33725` | `#DB6C52` | the single signal colour |
-
-**The One Colour Rule.** `stamp` is the only saturated colour in the system and it is reserved for four jobs: the primary action, the live or selected stage of the diagram, the expanded/active state marker, and the closing approval stamp. If a new element wants a colour, it wants `ink`, `ink-2`, or `ink-3` instead.
+| `paper` | `#F7F5F1` | `#0F0E0D` | Warm cotton paper / obsidian cotton-charcoal (left spread ground) |
+| `sheet` | `#FBFAF7` | `#141312` | Bright editorial frame surface |
+| `sheet-2` | `#EFECE6` | `#191816` | Quiet fog spread (right spread ground) |
+| `ink` | `#0B0B0B` | `#F5F2EC` | Headings, primary button fill, primary index copy |
+| `ink-2` | `#2F2F2F` | `#C4BFB6` | Body copy and secondary links |
+| `ink-3` | `#666460` | `#948F87` | Tabular dates, stack hints, and uppercase labels (≥4.5:1) |
+| `rule` | `#D9D6D1` | `#2C2A27` | 1px vertical gutter and horizontal hairline rules |
+| `rule-2` | `#B8B4AD` | `#44413C` | Emphasized border and scrollbar thumb |
+| `stamp` | `#B11E2A` | `#EC6870` | Editorial crimson — active row hairline, active state, hover accent |
 
 ## Typography
 
-- **Display — Archivo** (variable, `wdth` 112%). Latin headlines, sheet numbers, role lines, the stamp word. Tight tracking (`-0.035em`), heavy weights (700–800), never below `1.02` line-height at display size.
-- **Body — Pretendard** (variable 45–920). All Korean copy, from the one-line claim down to table values. Body measure stays at 64–72ch; line-height `1.75–1.85`.
-- **Data — Spline Sans Mono.** Labels, captions, dates, periods, technology lists, stage codes. Uppercase with `0.16em` tracking for labels; tabular numerals for every figure.
-- The ramp is fixed and named (`doc-display`, `doc-head`, `doc-title`, `doc-lead`, `doc-body`, `doc-small`, `doc-micro`, `doc-label`); use those steps in Tailwind rather than one-off literal sizes.
-- Korean text must never break inside a word: `word-break: keep-all` on the body is mandatory.
-- Latin technical terms stay Latin (`FastAPI`, `n8n`, `Webhook`) — do not translate them inside Korean sentences.
+- **Display — Bodoni Moda** (self-hosted variable 400–600). Used for Latin nameplate, role line, and monograph markers with high hairline contrast.
+- **Body & Korean Headings — Pretendard** (self-hosted variable 45–920). Crisp Korean hierarchy with `word-break: keep-all` enforced globally.
+- **Metadata — Spline Sans Mono** (self-hosted 400–500). Reserved strictly for tabular dates, project index numerals (`01`–`06`), email address, and compact tech stack hints.
 
 ## Layout
 
-- Maximum content width `1440px` with `20px` gutters on mobile and `40px` from `md` up; the sheet set is centred and never bleeds.
-- The page is a vertical stack of sheets with `32–40px` between them; a sheet is a bordered surface whose internal columns are separated by 1px rules, never by whitespace gaps.
-- The title block splits 1.32fr / 1fr on desktop (identity and action left, spec table and portrait right) and stacks on mobile.
-- Section headers pair a heavy Korean heading with a right-aligned monospace sheet reference (`SHEET 03 · CAREER REGISTER`) — the reference identifies the sheet inside the document, it is not a decorative number.
-- Responsive: the pipeline diagram is a horizontal single line with orthogonal connectors from `md` up, and a vertical routed run with drop connectors below it; tables collapse their label column rather than scroll.
+- Maximum width `1440px` bounded by 1px vertical outer hairlines (`border-x border-rule`).
+- First viewport (`lg:min-h-[100svh]`) presents the complete two-page project spread so all 6 works fit above the fold on desktop.
+- Below the fold, Career (`#career`) and Contact (`#contact`) inherit the exact same 1:1 central gutter split.
 
 ## Elevation & Depth
 
-Depth is structural, not decorative. There is one shadow in the system, on the sheet surface itself:
-
-```
-0 1px 0 0 rgb(var(--ink) / 0.04), 0 22px 48px -32px rgb(var(--ink) / 0.45)
-```
-
-It reads as the sheet lifting a millimetre off the paper ground. Never blur a panel, never glow a border, never float a card. Hierarchy is created by the sheet ground (`paper`), the sheet surface (`sheet`), and the hairline rules between them.
+Flat tonal layering only (`paper` vs `sheet-2` separated by `1px solid rule`). No drop shadows, no glassmorphism, no blur panels.
 
 ## Shapes
 
-- **Concentric rounded corners.** Outer sheets use `16px` (`rounded-2xl`), nested frames, stage cards, and media containers use `12px` (`rounded-xl`), buttons and interactive controls use `8px` (`rounded-lg`), small checkmarks use `4px` (`rounded`), and node dots/pills use `9999px` (`rounded-full`).
-- Frames are drawn, not masked: images sit inside a 1px `rule` border with their own background, never cropped with a geometric mask or a gradient fade.
-- Checkmarks and arrows are hand-drawn inline SVG at a single 1.5px stroke; no icon font, no emoji, no glyph substitutes.
+Strict `0px` corners across all plates, buttons, toggles, and portraits.
 
 ## Components
 
-- **Document control bar** — sticky, 56px, hairline bottom rule: stamp square, document number, revision, section navigation, external link.
-- **Title block** — the identity sheet: name at display size, role line in stamp, one-line claim, bio, a "made systems" list, the primary mail action, plus a spec table and a framed portrait.
-- **Spec table** — `dl` of label/value rows separated by hairlines; the label is monospace `ink-3`, the value is `ink-2`.
-- **Single-line diagram** — five stage cells joined by orthogonal connectors; a signal sweeps each connector in sequence, the active stage is outlined in stamp, and a readout below names the stage, its composition, and its explanation.
-- **Drawing register (career)** — one row per employer: period in mono, organisation, role in stamp, a one-line summary; the row expands to the list of responsibilities with drawn checkmarks.
-- **Project sheet** — header (sheet reference, title, period, role), a bordered figure with a numbered caption, `ISSUE` / `SOLUTION` / `FEATURES` columns, a `TECHNICAL COMPOSITION` table, and a link panel that states plainly that no public repository exists.
-- **Approval stamp** — a rotated, 3px stamp-coloured frame with the document number, the word `RELEASED`, and the revision.
-- **Theme switch** — a small monospace button (AUTO / LIGHT / DARK) fixed bottom-right, square, hairline border.
+- **Editorial Spread (`editorial-spread.tsx`):** Two-page split with separated `개인 앱` / `회사 시스템` compact index on the left and live-switched visual plate on the right.
+- **Career Register (`career-register.tsx`):** Left-page portrait + education paired across the gutter with an expandable 3-company ledger on the right.
+- **Closing Sheet (`closing-sheet.tsx`):** Two-column contact colophon with primary mail CTA and quiet metadata ledger.
+- **Theme Toggle (`theme-switcher.tsx`):** Inline `자동 / 다크 / 라이트` hairline toggle mounted inside the top nav bar (no floating overlay).
+- **Project Detail (`project-detail.tsx`):** Inherits the same 0px border, cotton/fog split, and hairline hierarchy across `/clavis-pass`, `/haru-check`, `/trading-diary`, and `/projects/[slug]`.
 
 ## Do's and Don'ts
 
-**Do:**
-
-- Show the mechanism: the diagram, the composition table, the issue/solution pairs.
-- Keep every rule 1px and every corner square.
-- Use tabular, monospaced figures for periods, dates, stage codes, and technology lists.
-- Let the stamp colour mean exactly one thing at a time: live, active, approved.
-- Write plain Korean with the real technical vocabulary, and keep the copy honest about what cannot be shown publicly.
-
-**Don't:**
-
-- Don't use gradient text, glass/blur panels, glow shadows, or glassmorphism chrome.
-- Don't build a grid of equal cards with an icon, a heading, and a paragraph as the page structure.
-- Don't put an eyebrow label above a heading, or a badge row under a hero.
-- Don't colour things that are not live, active, or approved.
-- Don't round corners, fade images, mask them with shapes, or use emoji as icons.
-- Don't invent metrics, testimonials, public repositories, or credentials that the person does not have.
+- **Do** keep top and bottom horizontal hairlines aligned across the central 1px vertical gutter.
+- **Do** link every project entry directly to its dedicated page without modal detours.
+- **Don't** add eyebrows/kickers above headings, rounded card grids, drop shadows, or gimmicky animations.
+- **Don't** introduce floating corner controls that can overlap content on mobile.

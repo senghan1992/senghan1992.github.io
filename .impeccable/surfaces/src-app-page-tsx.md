@@ -2,42 +2,32 @@
 version: 1
 slug: "src-app-page-tsx"
 primary_target: "src/app/page.tsx"
-related_targets: ["src/app/projects/[slug]/page.tsx"]
+related_targets: ["src/app/projects/[slug]/page.tsx","src/app/clavis-pass/page.tsx","src/app/haru-check/page.tsx","src/app/trading-diary/page.tsx"]
 ---
 
 # Surface brief — home portfolio (`/`)
 
 ## Scope and visitor mode
 
-Home route `/` and the project detail sheets under `/projects/[slug]` that inherit its system. Visitor mode: **Persuade** (a technical reader must decide whether to contact this engineer).
+Home route `/` and the project detail routes (`/clavis-pass`, `/haru-check`, `/trading-diary`, `/projects/[slug]`) that inherit its visual world. Visitor mode: **Experience** (the visitor explores six concrete works — three personal apps and three enterprise platforms — in one quiet, high-craft editorial spread).
 
 ## Audience, job, action
 
-Hiring managers, platform/data leads, and peer engineers screening a senior Data / AI platform engineer. Their job: decide in under a minute whether this person owns real systems. Their action: email, or open a project sheet and check the mechanism. Primary action sits in the title block ("이메일로 연락"), not at the end of the page.
+Hiring managers, engineering leads, and peers evaluating a senior Data / AI Platform Engineer who also ships standalone native/Flutter products. Their job: scan both personal apps and enterprise systems in seconds without endless scrolling, then open any work's dedicated page or email directly.
 
 ## Proof and content
 
-Only what is true and on hand: three employment records with dates and scope, three real architecture figures (`lg-self-service-platform.png`, `deliverer-e2e.png`, `fitpet-before-after.png`), the real profile photo, the technology lists, the education record. No invented metrics, no public repo claims (all three systems are internal or retired), no placeholder credentials. The pipeline stages in 그림 1 are the real stages of the LG전자 self-service platform.
+Real evidence only: 3 personal apps (`Clavis Pass`, `하루체크`, `거래 일지`) with real app covers/screenshots, 3 enterprise systems (`LG전자 Self-Service Data/AI Platform`, `딜리버러`, `핏펫`) with real architecture figures, 3 employment records with dates and achievements, real profile photo, education record. No pipeline diagram on home, no modal preview detours, no invented metrics.
 
-## Direction and memorable moment
+## Direction contract
 
-THESIS: the portfolio is a controlled technical document issued by an engineer — a title block, spec tables, a single-line diagram, and a drawing register — refusing the category default of a gradient-blob hero followed by a row of equal icon cards.
-
-OWN-WORLD: cool graphite drawing paper (#E4E6E3 light, #111519 dark), ink (#0F1419 / #E8ECEA), 1px hairline rules (#BEC3C0), and exactly one signal colour, approval-stamp oxide red (#A33725 / #DB6C52). Type: Archivo (variable width) for display and Latin, Pretendard for Korean, Spline Sans Mono for labels, figures, and table data. Material: drafting-paper ground, hairline rules, registration-mark framing, generous binding margins. Component language: title block, spec table, sheet frame, stamp, figure caption.
-
-STORY: the visitor watches the mechanism run (a signal travels the pipeline while each stage's composition is readable), then reads what was built per company, then finds the problems and the solutions per project, then requests the résumé. The page argues "I ship platforms" by showing the flow, never by claiming it.
-
-FIRST VIEWPORT: a 56px document-control bar (document number, revision, section navigation). Below it, the title block occupies the left seven columns — name at 72px, role line, one-line claim, bio, three rows of "made systems", and the primary mail action. The right five columns hold the spec table and the framed profile portrait. The single-line diagram (그림 1) enters at the bottom of the first screen and carries the demonstration.
-
-FORM: assigned — grounded candidate 7 of my grounded list, "Controlled Document / Data Sheet" (seed:36bd7552ddd72bf5).
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+- **THESIS:** The portfolio opens as a Brodovitch-inspired two-page luxury monograph spread divided by a central vertical gutter — refusing both the category's bloated vertical card-grid scroll and the prior dense drafting-sheet resume.
+- **OWN-WORLD:** Warm cotton paper (`#F7F5F1` light / `#0F0E0D` dark), quiet spread fog (`#EFECE6` / `#161513`), hairline rules (`#D9D6D1` / `#2A2825`), Didot ink (`#0B0B0B` / `#F5F2EC`), photogravure grey (`#6B6965` / `#9A958C`), and one editorial crimson hairline (`#B11E2A` / `#D94A54`) marking the active work and primary hover/focus rules. Display voice: self-hosted Bodoni Moda paired with Pretendard for Korean and Spline Sans Mono strictly for dates/stack metadata. Zero rounded-box chrome, zero drop shadows, zero eyebrows.
+- **STORY:** In one glance the visitor understands who 변승환 is, scans both Personal Apps (03) and Enterprise Systems (03) on the left page, previews the hovered/focused work's plate across the gutter on the right page, clicks straight into its dedicated page, or scrolls briefly to a calm career ledger and contact spread.
+- **FIRST VIEWPORT:** A single full-height editorial spread split down a 1px vertical gutter (stacked cleanly on mobile). Left page: crisp top masthead, calm name (`변승환`) + role + concise bio, followed immediately by the separated compact Personal Apps (01–03) and Enterprise Systems (04–06) index rows. Right page: quiet navigation links (`경력`, `연락`), the framed visual plate for the active work with a one-line caption and direct "상세 페이지 열기" link, plus the primary contact action.
+- **FORM:** Competitive challenger `brand-identity-canon-brodovitch-bazaar-spread` ("에디토리얼 스프레드"), chosen by the user on the decision page (`seed:c1652eb5fba50928`).
+- **FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 
 ## Constraints
 
-Static export (`output: 'export'`) on GitHub Pages: no server runtime, no image pipeline, no external asset hosts, so all type is self-hosted from `public/fonts`. Dark mode is a class-based inversion of the same document. Korean copy must break between words, never inside a word.
-
-## Unresolved
-
-- Résumé PDF is not in the repository; the page states it is sent on request instead of linking a missing file.
-- The starter markdown blog (placeholder posts, third-party authors) is untouched and unlinked from the new navigation; whether to replace or remove it is the owner's call.
+Static export (`output: 'export'`, `trailingSlash: true`) on GitHub Pages. All fonts self-hosted in `public/fonts/`. Dark mode class-based via `ThemeSwitcher`. Korean copy uses `word-break: keep-all`. Minimal, calm transitions only; full `prefers-reduced-motion` support.

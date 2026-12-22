@@ -1,6 +1,5 @@
 "use client";
 
-import styles from "./switch.module.css";
 import { memo, useEffect, useState } from "react";
 
 declare global {
@@ -12,30 +11,28 @@ type ColorSchemePreference = "system" | "dark" | "light";
 const STORAGE_KEY = "nextjs-blog-starter-theme";
 const modes: ColorSchemePreference[] = ["system", "dark", "light"];
 
-/** to reuse updateDOM function defined inside injected script */
+const LABELS: Record<ColorSchemePreference, string> = {
+  system: "자동",
+  light: "라이트",
+  dark: "다크",
+};
 
-/** function to be injected in script tag for avoiding FOUC (Flash of Unstyled Content) */
 export const NoFOUCScript = (storageKey: string) => {
-  /* can not use outside constants or function as this script will be injected in a different context */
   const [SYSTEM, DARK, LIGHT] = ["system", "dark", "light"];
 
-  /** Modify transition globally to avoid patched transitions */
   const modifyTransition = () => {
     const css = document.createElement("style");
     css.textContent = "*,*:after,*:before{transition:none !important;}";
     document.head.appendChild(css);
 
     return () => {
-      /* Force restyle */
       getComputedStyle(document.body);
-      /* Wait for next tick before removing */
       setTimeout(() => document.head.removeChild(css), 1);
     };
   };
 
   const media = matchMedia(`(prefers-color-scheme: ${DARK})`);
 
-  /** function to add remove dark class */
   window.updateDOM = () => {
     const restoreTransitions = modifyTransition();
     const mode = localStorage.getItem(storageKey) ?? SYSTEM;
@@ -53,10 +50,7 @@ export const NoFOUCScript = (storageKey: string) => {
 
 let updateDOM: () => void;
 
-/**
- * Switch button to quickly toggle user preference.
- */
-const Switch = () => {
+export const ThemeToggle = () => {
   const [mounted, setMounted] = useState(false);
   const [mode, setMode] = useState<ColorSchemePreference>(
     () =>
@@ -66,33 +60,38 @@ const Switch = () => {
   );
 
   useEffect(() => {
-    // store global functions to local variables to avoid any interference
     updateDOM = window.updateDOM;
-    /** Sync the tabs */
-    addEventListener("storage", (e: StorageEvent): void => {
-      e.key === STORAGE_KEY && setMode(e.newValue as ColorSchemePreference);
-    });
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        setMode(e.newValue as ColorSchemePreference);
+      }
+    };
+    addEventListener("storage", onStorage);
     setMounted(true);
+    return () => removeEventListener("storage", onStorage);
   }, []);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, mode);
-    updateDOM();
+    if (typeof window !== "undefined" && typeof window.updateDOM === "function") {
+      window.updateDOM();
+    }
   }, [mode]);
 
-  /** toggle mode */
   const handleModeSwitch = () => {
     const index = modes.indexOf(mode);
     setMode(modes[(index + 1) % modes.length]);
   };
+
   return (
     <button
+      type="button"
       suppressHydrationWarning
-      className={styles.switch}
       onClick={handleModeSwitch}
-      aria-label="화면 테마 전환 (자동 / 라이트 / 다크)"
+      aria-label="화면 테마 전환 (자동 / 다크 / 라이트)"
+      className="mono border border-rule px-2.5 py-1 text-[11px] tracking-[0.12em] text-ink-3 transition-colors hover:border-stamp hover:text-stamp"
     >
-      {mounted ? mode.toUpperCase() : ""}
+      {mounted ? LABELS[mode] : "자동"}
     </button>
   );
 };
@@ -105,14 +104,6 @@ const Script = memo(() => (
   />
 ));
 
-/**
- * This component wich applies classes and transitions.
- */
 export const ThemeSwitcher = () => {
-  return (
-    <>
-      <Script />
-      <Switch />
-    </>
-  );
+  return <Script />;
 };
