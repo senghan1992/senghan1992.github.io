@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowOutIcon, ArrowRightIcon } from "./icons";
 import { FigureCaption } from "./sheet";
+import { PolicyLinks } from "./policy-links";
 import { ThemeToggle } from "../theme-switcher";
 
 interface ProjectDetailProps {
@@ -204,6 +205,11 @@ export function ProjectDetail({
               </a>
             ) : null}
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule bg-sheet px-6 py-5 md:px-10">
+          <PolicyLinks />
+          <span className="label">© 2026 변승환</span>
         </div>
       </article>
     </div>

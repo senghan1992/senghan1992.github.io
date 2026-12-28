@@ -1,4 +1,5 @@
 import { ArrowOutIcon, GithubIcon, LinkedinIcon } from "./icons";
+import { PolicyLinks } from "./policy-links";
 
 interface ClosingSheetProps {
   email: string;
@@ -78,6 +79,10 @@ export function ClosingSheet({ email, github, linkedin }: ClosingSheetProps) {
             </a>
           </div>
           <span className="label">© 2026 변승환</span>
+        </div>
+
+        <div className="mt-5 border-t border-rule pt-5">
+          <PolicyLinks />
         </div>
       </div>
     </section>

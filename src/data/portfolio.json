@@ -79,6 +79,66 @@
   },
   "projects": [
     {
+      "slug": "undock-pro",
+      "url": "/undock_pro",
+      "title": "Undock Pro — 외장 SSD 안전 추출",
+      "description": "외장 SSD를 뽑을 때 터미널 세션을 잃지 않는 macOS 메뉴바 앱. ⌥⌘Q 한 번으로 세션 대피·프로세스 정리·언마운트·화면 잠금까지.",
+      "image": "/images/undock-pro/dashboard.png",
+      "tags": [
+        "Swift",
+        "macOS",
+        "메뉴바 앱",
+        "외장 SSD"
+      ],
+      "links": {
+        "github": "https://github.com/senghan1992/undock_pro"
+      },
+      "featured": true,
+      "fullDescription": "노트북을 덮거나 외장 SSD를 뽑을 때 열려 있는 터미널 세션이 죽는 게 가장 큰 문제입니다. Undock Pro는 추출 직전에 대화형 셸을 SIGUSR1로 안전하게 대피시키고, 복귀 시 SIGUSR2로 원래 작업 폴더로 되돌려 놓습니다. 다른 추출 유틸리티가 프로세스를 강제 종료시키는 것과 달리, 세션은 살려두고 IDE와 개발 서버만 필요한 만큼 정리합니다.",
+      "duration": "2026.11 - 현재",
+      "role": "1인 개발 (기획·설계·개발)",
+      "challenges": [
+        "추출 유틸리티가 점유 프로세스를 강제 종료시켜 열려 있던 터미널 작업 컨텍스트가 통째로 날아감",
+        "클램쉘 모드에서 외장 SSD를 바로 뽑아 디스크 오류가 발생하는 사용 습관",
+        "드라이브를 점유 중인 프로세스를 사용자가 사전에 알기 어려움"
+      ],
+      "solutions": [
+        "대화형 zsh에 SIGUSR1을 보내 창을 닫지 않고 홈 디렉터리로 즉시 대피, 복귀 시 SIGUSR2로 원래 경로 복원",
+        "⌥⌘Q 원클릭 외출 — 세션 대피, IDE·개발 서버 안전 종료, 언마운트, 화면 잠금을 한 단축키로 연결",
+        "메뉴바 팝오버에서 드라이브별 점유 프로세스와 처리 방식을 실시간으로 표시"
+      ],
+      "features": [
+        "터미널 세션 무중단 대피·복귀 (TRAPUSR1 / TRAPUSR2)",
+        "⌥⌘Q 원클릭 외출 — 대피·정리·언마운트·잠금",
+        "잠자기 Soft-Protect — 덮개를 닫아도 언마운트 없이 세션만 보호",
+        "외장 드라이브별 점유 프로세스 실시간 레이더"
+      ],
+      "techStack": {
+        "App": [
+          "Swift",
+          "SwiftUI",
+          "AppKit"
+        ],
+        "Platform": [
+          "macOS 13+",
+          "메뉴바 상주 앱"
+        ],
+        "Shell": [
+          "zsh",
+          "bash",
+          "TRAPUSR1/TRAPUSR2 훅"
+        ],
+        "License": [
+          "Dodo Payments",
+          "라이선스 키 직접 인증"
+        ]
+      },
+      "screenshots": [
+        "/images/undock-pro/dashboard.png"
+      ],
+      "repoNote": "무료 7일 평가판과 $9.99 평생 라이선스로 판매 중인 유료 앱입니다."
+    },
+    {
       "slug": "clavis-pass",
       "url": "/clavis-pass",
       "title": "Clavis Pass — 비밀번호 금고",
